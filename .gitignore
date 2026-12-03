@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Transformer experiment checkpoints are large and are not the shipped model.
+experiments/_transformer_runs/
+
+# Scratch outputs from trying predict.py locally.
+predictions*.csv

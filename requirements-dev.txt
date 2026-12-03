@@ -1,0 +1,19 @@
+# Extra packages for the experiments, reports, notebook and tests.
+# Not needed to run predict.py.
+-r requirements.txt
+
+# tests
+pytest==8.3.3
+
+# gradient-boosting candidate (experiments/02_compare_models.py)
+lightgbm==4.5.0
+
+# transformer candidate (experiments/03_transformer.py), CPU build:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+transformers==4.46.3
+
+# executing notebooks/01_data_inspection.ipynb
+nbformat==5.10.4
+nbclient==0.10.0
+ipykernel==6.29.5

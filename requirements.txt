@@ -1,0 +1,11 @@
+# Everything needed to run predict.py and train.py (Python 3.10 - 3.12).
+# Versions are pinned because the saved model in best_model/ is a pickled
+# scikit-learn pipeline and must be loaded with the version that wrote it.
+numpy==2.1.3
+scipy==1.14.1
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+openpyxl==3.1.5
+# train.py writes a confusion-matrix figure
+matplotlib==3.11.2
