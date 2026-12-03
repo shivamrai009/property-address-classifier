@@ -1,0 +1,185 @@
+{
+  "families": [
+    {
+      "model": "Keyword rules (no learning)",
+      "macro_f1": 0.6469190700744436,
+      "macro_f1_std": 0.018886469689857726,
+      "accuracy": 0.7218731410527239,
+      "seconds": 2
+    },
+    {
+      "model": "Complement Naive Bayes",
+      "macro_f1": 0.687249331872587,
+      "macro_f1_std": 0.010014351416440281,
+      "accuracy": 0.7612377019299269,
+      "seconds": 15
+    },
+    {
+      "model": "SGD (modified Huber)",
+      "macro_f1": 0.7988584319525627,
+      "macro_f1_std": 0.02506534608206936,
+      "accuracy": 0.8293247638412083,
+      "seconds": 21
+    },
+    {
+      "model": "Logistic Regression",
+      "macro_f1": 0.8113693051275959,
+      "macro_f1_std": 0.023640010352087563,
+      "accuracy": 0.8403578422670405,
+      "seconds": 133
+    },
+    {
+      "model": "Linear SVM",
+      "macro_f1": 0.8120251457042513,
+      "macro_f1_std": 0.02349061904427994,
+      "accuracy": 0.8422436873052369,
+      "seconds": 23
+    },
+    {
+      "model": "LightGBM (gradient-boosted trees)",
+      "macro_f1": 0.8084231226451772,
+      "macro_f1_std": 0.014948829642208922,
+      "accuracy": 0.8416722429757824,
+      "seconds": 1242
+    }
+  ],
+  "ablation": [
+    {
+      "model": "word n-grams only, NO Unicode cleaning",
+      "macro_f1": 0.7036398067929058,
+      "macro_f1_std": 0.014925054591158232,
+      "accuracy": 0.756138259275742,
+      "seconds": 1
+    },
+    {
+      "model": "word n-grams only",
+      "macro_f1": 0.7544824107208503,
+      "macro_f1_std": 0.01793574374473605,
+      "accuracy": 0.7967221231613422,
+      "seconds": 2
+    },
+    {
+      "model": "char n-grams only, NO Unicode cleaning",
+      "macro_f1": 0.7421506511353073,
+      "macro_f1_std": 0.018631364303007866,
+      "accuracy": 0.7880857897160425,
+      "seconds": 8
+    },
+    {
+      "model": "char n-grams only",
+      "macro_f1": 0.7750045136167074,
+      "macro_f1_std": 0.021501632084839652,
+      "accuracy": 0.8153310664558333,
+      "seconds": 6
+    },
+    {
+      "model": "compact-view n-grams only",
+      "macro_f1": 0.7399613090228854,
+      "macro_f1_std": 0.020872567695045332,
+      "accuracy": 0.7903420941151552,
+      "seconds": 9
+    },
+    {
+      "model": "word + char",
+      "macro_f1": 0.7786950263546718,
+      "macro_f1_std": 0.019417654214992947,
+      "accuracy": 0.8182360052017057,
+      "seconds": 8
+    },
+    {
+      "model": "word + char + compact",
+      "macro_f1": 0.7761192900041314,
+      "macro_f1_std": 0.022271498475822597,
+      "accuracy": 0.8179980688074029,
+      "seconds": 17
+    },
+    {
+      "model": "word + char + compact + keyword flags",
+      "macro_f1": 0.8042988258017049,
+      "macro_f1_std": 0.02324880856278163,
+      "accuracy": 0.8358253694219384,
+      "seconds": 20
+    },
+    {
+      "model": "word + char + compact + keyword flags + prefix (final)",
+      "macro_f1": 0.8120251457042513,
+      "macro_f1_std": 0.02349061904427994,
+      "accuracy": 0.8422436873052369,
+      "seconds": 21
+    },
+    {
+      "model": "final, but digits masked in compact view",
+      "macro_f1": 0.8134955216362172,
+      "macro_f1_std": 0.023153439400026423,
+      "accuracy": 0.843497966221622,
+      "seconds": 18
+    },
+    {
+      "model": "final, but NO Unicode cleaning (word + char only)",
+      "macro_f1": 0.7461570037851091,
+      "macro_f1_std": 0.017451567725254653,
+      "accuracy": 0.7928276936864529,
+      "seconds": 7
+    }
+  ],
+  "sensitivity": [
+    {
+      "model": "Linear SVM, C=0.05",
+      "macro_f1": 0.8102688649653634,
+      "macro_f1_std": 0.021809577039610752,
+      "accuracy": 0.8375587649206567,
+      "seconds": 16
+    },
+    {
+      "model": "Linear SVM, C=0.1",
+      "macro_f1": 0.8153233999297427,
+      "macro_f1_std": 0.02249139904247985,
+      "accuracy": 0.8428439492386233,
+      "seconds": 18
+    },
+    {
+      "model": "Linear SVM, C=0.25",
+      "macro_f1": 0.8120251457042513,
+      "macro_f1_std": 0.02349061904427994,
+      "accuracy": 0.8422436873052369,
+      "seconds": 23
+    },
+    {
+      "model": "Linear SVM, C=0.5",
+      "macro_f1": 0.8088301045970148,
+      "macro_f1_std": 0.02526961011478693,
+      "accuracy": 0.8407048249036929,
+      "seconds": 25
+    },
+    {
+      "model": "Linear SVM, C=1.0",
+      "macro_f1": 0.8071444188960368,
+      "macro_f1_std": 0.025515029908920107,
+      "accuracy": 0.839967818867392,
+      "seconds": 31
+    },
+    {
+      "model": "Linear SVM, C=2.0",
+      "macro_f1": 0.8065562944003872,
+      "macro_f1_std": 0.02577115980130748,
+      "accuracy": 0.8399731628445618,
+      "seconds": 36
+    }
+  ],
+  "validation_scheme": [
+    {
+      "model": "group-aware folds (near-copies kept together)",
+      "macro_f1": 0.8120251457042513,
+      "macro_f1_std": 0.02349061904427994,
+      "accuracy": 0.8422436873052369,
+      "seconds": 20
+    },
+    {
+      "model": "random stratified folds (near-copies leak)",
+      "macro_f1": 0.8798596138330812,
+      "macro_f1_std": 0.010976972952805314,
+      "accuracy": 0.8957015005446813,
+      "seconds": 20
+    }
+  ]
+}

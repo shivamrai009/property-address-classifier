@@ -1,0 +1,35 @@
+
+A. model families
+Keyword rules (no learning)                                macro F1 0.6469 +/- 0.0189   acc 0.7219   2s
+Complement Naive Bayes                                     macro F1 0.6872 +/- 0.0100   acc 0.7612   15s
+SGD (modified Huber)                                       macro F1 0.7989 +/- 0.0251   acc 0.8293   21s
+Logistic Regression                                        macro F1 0.8114 +/- 0.0236   acc 0.8404   133s
+Linear SVM                                                 macro F1 0.8120 +/- 0.0235   acc 0.8422   23s
+LightGBM (gradient-boosted trees)                          macro F1 0.8084 +/- 0.0149   acc 0.8417   1242s
+
+B. preprocessing / feature ablation (Linear SVM)
+word n-grams only, NO Unicode cleaning                     macro F1 0.7036 +/- 0.0149   acc 0.7561   1s
+word n-grams only                                          macro F1 0.7545 +/- 0.0179   acc 0.7967   2s
+char n-grams only, NO Unicode cleaning                     macro F1 0.7422 +/- 0.0186   acc 0.7881   8s
+char n-grams only                                          macro F1 0.7750 +/- 0.0215   acc 0.8153   6s
+compact-view n-grams only                                  macro F1 0.7400 +/- 0.0209   acc 0.7903   9s
+word + char                                                macro F1 0.7787 +/- 0.0194   acc 0.8182   8s
+word + char + compact                                      macro F1 0.7761 +/- 0.0223   acc 0.8180   17s
+word + char + compact + keyword flags                      macro F1 0.8043 +/- 0.0232   acc 0.8358   20s
+word + char + compact + keyword flags + prefix (final)     macro F1 0.8120 +/- 0.0235   acc 0.8422   21s
+final, but digits masked in compact view                   macro F1 0.8135 +/- 0.0232   acc 0.8435   18s
+final, but NO Unicode cleaning (word + char only)          macro F1 0.7462 +/- 0.0175   acc 0.7928   7s
+
+C. regularisation strength (Linear SVM, final features)
+Linear SVM, C=0.05                                         macro F1 0.8103 +/- 0.0218   acc 0.8376   16s
+Linear SVM, C=0.1                                          macro F1 0.8153 +/- 0.0225   acc 0.8428   18s
+Linear SVM, C=0.25                                         macro F1 0.8120 +/- 0.0235   acc 0.8422   23s
+Linear SVM, C=0.5                                          macro F1 0.8088 +/- 0.0253   acc 0.8407   25s
+Linear SVM, C=1.0                                          macro F1 0.8071 +/- 0.0255   acc 0.8400   31s
+Linear SVM, C=2.0                                          macro F1 0.8066 +/- 0.0258   acc 0.8400   36s
+
+D. effect of the validation scheme (final model)
+group-aware folds (near-copies kept together)              macro F1 0.8120 +/- 0.0235   acc 0.8422   20s
+random stratified folds (near-copies leak)                 macro F1 0.8799 +/- 0.0110   acc 0.8957   20s
+
+Wrote reports\model_comparison.md
