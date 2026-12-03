@@ -1,0 +1,90 @@
+PROPERTY ADDRESS CLASSIFIER - APPROACH SUMMARY
+==============================================
+
+Task: classify raw property addresses into flat / houseorplot / landparcel /
+commercial unit / others. Full write-up with tables and figures: README.md.
+Every number below comes from a generated file in reports/.
+
+RESULT
+------
+Final model: Unicode normalisation -> TF-IDF (word, character, separator-free
+and prefix views) + keyword flags -> Linear SVM (C=0.25, balanced class weights).
+
+  Hold-out set (2,026 addresses, no near-copies in training):
+    macro F1 0.837 | accuracy 0.867 | macro precision 0.843 | macro recall 0.832
+  Group-aware 5-fold cross-validation (8,006 addresses):
+    macro F1 0.812 +/- 0.024 | accuracy 0.842
+
+  Run:  python predict.py --input unseen_addresses.csv --output predictions.csv
+
+1. DATA INSPECTION (reports/data_audit.md)
+   - 10,028 of 10,032 rows contain non-ASCII characters:
+       Cyrillic/Greek homoglyphs   99.9% of rows
+       zero-width characters       97.6%
+       fullwidth digits            93.1%
+       embedded newlines           14.2%
+   - Spaces are randomly inserted into and deleted between words.
+   - About half the rows are near-copies of another row (6,705 groups).
+   - 184 addresses carry two different labels (label noise).
+   - Classes are imbalanced (34.5% down to 10.6%), so macro F1 is the
+     selection metric.
+
+2. PREPROCESSING (src/address_classifier/normalize.py)
+   Steps, in order:
+     a. NFKD normalisation
+     b. drop all Unicode format (invisible) characters by category
+     c. map 71 look-alike letters to Latin with a visual table (not
+        transliteration)
+     d. lower-case and collapse whitespace
+   No non-ASCII characters remain afterwards. Damaged spacing is handled in
+   the features instead: n-grams over a separator-free view of the text.
+   The cleaner runs inside the model pipeline, so training and inference
+   share it.
+
+3. VALIDATION
+   - Near-duplicates are grouped and kept on one side of every split.
+   - A random split would have reported macro F1 0.880 instead of 0.812.
+   - A 20% group-aware hold-out was set aside and used once.
+   - All selection was done by cross-validation on the remaining 80%.
+
+4. EXPERIMENTS (reports/model_comparison.md, reports/transformer.md)
+   Group-aware CV macro F1, same features:
+     keyword rules 0.647 | Complement NB 0.687 | SGD 0.799 |
+     Logistic Regression 0.811 | LightGBM 0.808 | Linear SVM 0.812
+   Ablation (Linear SVM):
+     - Unicode cleaning:         +0.033 to +0.051
+     - keyword flags:            +0.028
+     - prefix view:              +0.008
+     - digit masking, C tuning:  within noise
+   DistilBERT fine-tune, on the same split as the SVM:
+     0.837 vs 0.841 for the SVM.
+
+5. WHY THIS MODEL
+   - Linear SVM: ties for the best classical score, is the fastest of the top
+     three, and is a small dependency-light pipeline.
+   - Not the transformer: it did not beat the SVM and costs ~75 min of CPU
+     training plus PyTorch at inference. The rule set in advance required a
+     win of more than 1 F1 point.
+   - DistilBERT overfits after epoch 2: validation loss rises while training
+     accuracy reaches 95% against ~86% on validation.
+
+6. ERROR ANALYSIS (reports/error_analysis.md)
+   - 'others' is weakest (recall 0.68): a catch-all with no vocabulary of
+     its own.
+   - landparcel <-> houseorplot is confused both ways: revenue-record
+     addresses (khasra, survey no) are labelled inconsistently.
+   - 9.9% of errors match the label another copy of the same address carries.
+   - Accuracy is 0.68 with no property-type keyword vs 0.88 with several.
+   - The noisiest quarter scores about the same as the cleanest (0.84 vs
+     0.86), so the Unicode noise is neutralised.
+   - The top-20% most confident predictions are 99.5% correct; the bottom
+     20% are 52% correct.
+
+7. IMPROVEMENTS
+   - Fix the conflicting labels and agree a written definition of 'others'.
+   - Route low-confidence predictions to manual review, with calibrated
+     probabilities.
+   - Try an SVM + DistilBERT ensemble.
+   - Learn word segmentation to repair spacing.
+
+Author: Shivam Rai
