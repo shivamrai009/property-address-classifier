@@ -1,0 +1,20 @@
+{
+  "holdout": {
+    "accuracy": 0.8667324777887463,
+    "macro_precision": 0.843281371191139,
+    "macro_recall": 0.8319913353707342,
+    "macro_f1": 0.8371693280465052
+  },
+  "development_fit": {
+    "accuracy": 0.988508618536098,
+    "macro_precision": 0.9832608650188573,
+    "macro_recall": 0.9906275690120909,
+    "macro_f1": 0.9868381105965135
+  },
+  "out_of_fold": {
+    "accuracy": 0.842368223832126,
+    "macro_precision": 0.8214456039476573,
+    "macro_recall": 0.8078254859248485,
+    "macro_f1": 0.812879044454393
+  }
+}

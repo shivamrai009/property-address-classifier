@@ -1,0 +1,22 @@
+{
+  "description": "Unicode normalisation -> TF-IDF (word 1-2-grams, char 2-5-grams, compact-view char 3-6-grams, prefix char 2-5-grams) + keyword flags -> Linear SVM (C=0.25, balanced class weights)",
+  "labels": [
+    "flat",
+    "houseorplot",
+    "landparcel",
+    "commercial unit",
+    "others"
+  ],
+  "trained_rows": 10032,
+  "trained_at_utc": "2026-12-03T15:28:10+00:00",
+  "seed": 42,
+  "holdout_rows": 2026,
+  "holdout_metrics_of_dev_fitted_model": {
+    "accuracy": 0.8667324777887463,
+    "macro_precision": 0.843281371191139,
+    "macro_recall": 0.8319913353707342,
+    "macro_f1": 0.8371693280465052
+  },
+  "python": "3.12.10",
+  "scikit_learn": "1.5.2"
+}
